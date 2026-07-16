@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details — FreshBite</title>
+  <meta name="description" content="View dish details, ingredients, reviews and add to your cart on FreshBite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
+</head>
+<body data-page="menu">
+  <div class="loader"><div class="spin"></div></div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand"><span class="brand-logo">🍴</span><span class="brand-name">Fresh<span>Bite</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="restaurants.html" data-page="restaurants">Restaurants</a>
+        <a href="menu.html" data-page="menu">Menu</a>
+        <a href="about.html" data-page="about">About</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="profile.html" class="icon-btn auth-guest desktop-only" title="Login">👤</a>
+        <a href="profile.html" class="icon-btn auth-user desktop-only" title="Profile"><span class="user-initials-display">U</span></a>
+        <a href="profile.html" class="icon-btn desktop-only" title="Wishlist">♥<span class="count wishlist-count" style="display:none">0</span></a>
+        <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="count cart-count" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest desktop-only">Login</a>
+        <button class="btn btn-sm btn-outline auth-user desktop-only" onclick="Auth.logout();toast('Logged out','success');setTimeout(()=>location.reload(),600)">Logout</button>
+        <button class="nav-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav">
+    <a href="index.html" data-page="home">🏠 Home</a>
+    <a href="restaurants.html" data-page="restaurants">🏪 Restaurants</a>
+    <a href="menu.html" data-page="menu">📋 Menu</a>
+    <a href="cart.html" data-page="cart">🛒 Cart</a>
+    <a href="profile.html" data-page="profile">👤 Profile</a>
+    <a href="about.html" data-page="about">ℹ️ About</a>
+    <a href="contact.html" data-page="contact">✉️ Contact</a>
+    <a href="login.html" class="btn btn-primary auth-guest">Login / Register</a>
+  </nav>
+
+  <section class="section">
+    <div class="container">
+      <div id="product-content"></div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    let currentQty = 1;
+    let currentFood = null;
+
+    function loadProduct() {
+      const id = new URLSearchParams(window.location.search).get('id') || 'f1';
+      const f = FOOD_ITEMS.find(x => x.id === id);
+      const wrap = $('#product-content');
+      if (!f) { wrap.innerHTML = '<div class="empty-state"><div class="icon">🍽️</div><h3>Dish not found</h3><p>This dish may have been removed.</p><a href="menu.html" class="btn btn-primary">Back to Menu</a></div>'; return; }
+      currentFood = f;
+      const rest = RESTAURANTS.find(r => r.id === f.restaurant);
+      const discount = f.oldPrice ? Math.round((1 - f.price / f.oldPrice) * 100) : 0;
+      const fav = Wishlist.has(f.id);
+      const reviews = REVIEWS.filter(r => r.foodId === f.id);
+      const catName = CATEGORIES.find(c => c.id === f.category) ? CATEGORIES.find(c => c.id === f.category).name : f.category;
+      const related = FOOD_ITEMS.filter(x => x.category === f.category && x.id !== f.id).slice(0, 4);
+
+      wrap.innerHTML = `
+      <div class="breadcrum" style="margin-bottom:24px"><a href="index.html">Home</a> <span>/</span> <a href="menu.html">Menu</a> <span>/</span> <span>${f.name}</span></div>
+      <div class="product-grid">
+        <div class="product-gallery reveal">
+          <div class="main-img" id="main-img"><img src="${f.img}" alt="${f.name}"></div>
+          <div class="thumbs">
+            <div class="thumb active" onclick="changeImg(this,'${f.img}')"><img src="${f.img}" alt=""></div>
+            <div class="thumb" onclick="changeImg(this,'https://images.pexels.com/photos/54455/cooking-food-kitchen-multiracial-54455.jpeg?auto=compress&cs=tinysrgb&w=400')"><img src="https://images.pexels.com/photos/54455/cooking-food-kitchen-multiracial-54455.jpeg?auto=compress&cs=tinysrgb&w=400" alt=""></div>
+            <div class="thumb" onclick="changeImg(this,'https://images.pexels.com/photos/302468/pexels-photo-302468.jpeg?auto=compress&cs=tinysrgb&w=400')"><img src="https://images.pexels.com/photos/302468/pexels-photo-302468.jpeg?auto=compress&cs=tinysrgb&w=400" alt=""></div>
+            <div class="thumb" onclick="changeImg(this,'https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=400')"><img src="https://images.pexels.com/photos/1417945/pexels-photo-1417945.jpeg?auto=compress&cs=tinysrgb&w=400" alt=""></div>
+          </div>
+        </div>
+        <div class="product-info reveal delay-1">
+          <div style="display:flex;gap:8px;margin-bottom:10px">${vegBadge(f.veg)} <span class="badge badge-neutral">${catName}</span> ${discount>0?`<span class="badge badge-error">${discount}% OFF</span>`:''}</div>
+          <h1>${f.name}</h1>
+          <div class="rating-row"><span class="stars" style="font-size:1.1rem">${stars(f.rating)}</span><strong>${f.rating}</strong><span class="muted">(${f.reviewsCount} reviews)</span></div>
+          <div class="price">${formatPrice(f.price)}${f.oldPrice?`<span class="old">${formatPrice(f.oldPrice)}</span>`:''}</div>
+          <p class="desc">${f.desc}</p>
+          <ul class="meta-list">
+            <li><span class="ic">⏱️</span> Prep time: ${f.time}</li>
+            <li><span class="ic">🔥</span> ${f.calories} kcal</li>
+            <li><span class="ic">${spicyLevel(f.spicy) || '😌'}</span> ${f.spicy===0?'Not spicy':f.spicy===1?'Mild':f.spicy===2?'Medium':'Spicy'}</li>
+            <li><span class="ic">🏪</span> ${rest?rest.name:'FreshBite Kitchen'}</li>
+          </ul>
+          <div class="product-actions">
+            <div class="qty-selector">
+              <button onclick="prodQty(-1)">−</button>
+              <span class="val" id="prod-qty">1</span>
+              <button onclick="prodQty(1)">+</button>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="addToCartProduct()">🛒 Add to Cart</button>
+            <button class="btn btn-outline" id="prod-fav" onclick="toggleProdFav()">${fav?'♥ Saved':'♡ Wishlist'}</button>
+          </div>
+          <div class="tabs" style="margin-top:32px">
+            <button class="tab-btn active" onclick="prodTab(this,'tab-desc')">Description</button>
+            <button class="tab-btn" onclick="prodTab(this,'tab-reviews')">Reviews (${reviews.length})</button>
+            <button class="tab-btn" onclick="prodTab(this,'tab-restaurant')">Restaurant</button>
+          </div>
+          <div class="tab-panel active" id="tab-desc">
+            <p>${f.desc}</p>
+            <p style="margin-top:10px">Prepared fresh using high-quality ingredients by experienced chefs at ${rest?rest.name:'our kitchen'}. Each order is carefully packed to keep your food warm and fresh during delivery.</p>
+          </div>
+          <div class="tab-panel" id="tab-reviews">
+            <div id="reviews-list">${reviews.length?reviews.map(r=>reviewHTML(r)).join(''):'<p class="muted">No reviews yet. Be the first to review!</p>'}</div>
+            <div style="margin-top:20px">
+              <h4 style="margin-bottom:12px">Write a Review</h4>
+              <div class="form-group"><label>Your rating</label>
+                <select id="rev-rating" class="form-control"><option value="5">★★★★★ Excellent</option><option value="4">★★★★ Good</option><option value="3">★★★ Average</option><option value="2">★★ Poor</option><option value="1">★ Bad</option></select>
+              </div>
+              <div class="form-group"><label>Your review</label><textarea id="rev-text" class="form-control" placeholder="Share your experience..."></textarea></div>
+              <button class="btn btn-primary" onclick="submitReview('${f.id}')">Submit Review</button>
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-restaurant">
+            ${rest?`<div class="card" style="padding:20px"><h3>${rest.name}</h3><p class="muted" style="margin:8px 0">${rest.cuisine} · ${'₹'.repeat(rest.priceLevel)}</p>
+            <div style="display:flex;gap:16px;font-size:0.9rem;color:var(--neutral-600)"><span>⏱️ ${rest.deliveryTime}</span><span>🛵 ${rest.deliveryFee===0?'Free':'₹'+rest.deliveryFee}</span><span>⭐ ${rest.rating}</span></div>
+            <a href="menu.html?restaurant=${rest.id}" class="btn btn-outline btn-sm" style="margin-top:14px">View all dishes →</a></div>`:'<p class="muted">Restaurant info unavailable.</p>'}
+          </div>
+        </div>
+      </div>
+      ${related.length?`<div style="margin-top:64px"><h2 class="text-center mb-4">You may also like</h2><div class="grid grid-4" id="related-grid"></div></div>`:''}`;
+
+      if (related.length) {
+        $('#related-grid').innerHTML = related.map(x => `<a href="product.html?id=${x.id}" style="display:contents">${foodCardHTML(x)}</a>`).join('');
+        initCardActions();
+      }
+      initReveal();
+      document.title = f.name + ' — FreshBite';
+    }
+    function reviewHTML(r) {
+      return `<div class="review"><div class="avatar">${initials(r.user)}</div><div style="flex:1"><div class="head"><span class="name">${r.user}</span><span class="date">${new Date(r.date).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}</span></div><div class="stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div><p>${r.text}</p></div></div>`;
+    }
+    function changeImg(thumb, src) {
+      $$('.thumb').forEach(t => t.classList.remove('active'));
+      thumb.classList.add('active');
+      $('#main-img').querySelector('img').src = src;
+    }
+    function prodQty(d) { currentQty = clamp(currentQty + d, 1, 20); $('#prod-qty').textContent = currentQty; }
+    function addToCartProduct() { Cart.add(currentFood.id, currentQty); toast(`Added ${currentQty} × ${currentFood.name} to cart`, 'success'); }
+    function toggleProdFav() {
+      const active = Wishlist.toggle(currentFood.id);
+      $('#prod-fav').innerHTML = active ? '♥ Saved' : '♡ Wishlist';
+      toast(active ? 'Added to wishlist' : 'Removed from wishlist', active ? 'success' : 'warn', 1600);
+    }
+    function prodTab(btn, id) {
+      $$('.tab-btn').forEach(b => b.classList.remove('active'));
+      $$('.tab-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      $('#' + id).classList.add('active');
+    }
+    function submitReview(foodId) {
+      const rating = parseInt($('#rev-rating').value);
+      const text = $('#rev-text').value.trim();
+      if (!text) { toast('Please write your review.', 'error'); return; }
+      const user = Auth.current();
+      const name = user ? user.name : 'Guest User';
+      const review = { foodId, user: name, rating, date: new Date().toISOString().slice(0, 10), text };
+      REVIEWS.unshift(review);
+      $('#reviews-list').insertAdjacentHTML('afterbegin', reviewHTML(review));
+      $('#rev-text').value = '';
+      const tabBtn = $$('.tab-btn')[1];
+      tabBtn.textContent = `Reviews (${REVIEWS.filter(r=>r.foodId===foodId).length})`;
+      toast('Thank you for your review!', 'success');
+    }
+    document.addEventListener('DOMContentLoaded', loadProduct);
+  </script>
+</body>
+</html>

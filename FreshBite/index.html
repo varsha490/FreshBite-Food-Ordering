@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FreshBite — Online Food Ordering</title>
+  <meta name="description" content="Order fresh food from your favourite restaurants with fast delivery. Pizza, burgers, biryani and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
+</head>
+<body data-page="home">
+  <div class="loader"><div class="spin"></div></div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand"><span class="brand-logo">🍴</span><span class="brand-name">Fresh<span>Bite</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="restaurants.html" data-page="restaurants">Restaurants</a>
+        <a href="menu.html" data-page="menu">Menu</a>
+        <a href="about.html" data-page="about">About</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="profile.html" class="icon-btn auth-guest desktop-only" title="Login">👤</a>
+        <a href="profile.html" class="icon-btn auth-user desktop-only" title="Profile"><span class="user-initials-display">U</span></a>
+        <a href="profile.html" class="icon-btn desktop-only" title="Wishlist">♥<span class="count wishlist-count" style="display:none">0</span></a>
+        <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="count cart-count" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest desktop-only">Login</a>
+        <button class="btn btn-sm btn-outline auth-user desktop-only" onclick="Auth.logout();toast('Logged out','success');setTimeout(()=>location.reload(),600)">Logout</button>
+        <button class="nav-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav">
+    <a href="index.html" data-page="home">🏠 Home</a>
+    <a href="restaurants.html" data-page="restaurants">🏪 Restaurants</a>
+    <a href="menu.html" data-page="menu">📋 Menu</a>
+    <a href="cart.html" data-page="cart">🛒 Cart</a>
+    <a href="profile.html" data-page="profile">👤 Profile</a>
+    <a href="about.html" data-page="about">ℹ️ About</a>
+    <a href="contact.html" data-page="contact">✉️ Contact</a>
+    <a href="login.html" class="btn btn-primary auth-guest">Login / Register</a>
+  </nav>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="reveal">
+        <span class="hero-eyebrow">🚀 #1 Food delivery in your city</span>
+        <h1>Order <span class="accent">delicious food</span> from the best restaurants near you</h1>
+        <p class="lead">FreshBite brings your favourite meals to your doorstep in under 30 minutes. Explore 12+ restaurants, 24+ dishes and exclusive deals every day.</p>
+        <div class="hero-actions">
+          <a href="menu.html" class="btn btn-primary btn-lg">Order Now 🍽️</a>
+          <a href="restaurants.html" class="btn btn-outline btn-lg">Explore Restaurants</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><div class="num">12+</div><div class="label">Restaurants</div></div>
+          <div class="stat"><div class="num">24+</div><div class="label">Dishes</div></div>
+          <div class="stat"><div class="num">10K+</div><div class="label">Happy Customers</div></div>
+        </div>
+      </div>
+      <div class="hero-art reveal delay-2">
+        <div class="plate"><div class="emoji">🍔</div></div>
+        <div class="floating float-1"><span class="dot" style="background:var(--secondary-500)"></span> Free Delivery</div>
+        <div class="floating float-2"><span class="dot" style="background:var(--accent-400)"></span> 4.8 ★ Rated</div>
+        <div class="floating float-3"><span class="dot" style="background:var(--primary-500)"></span> 25 min delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm" style="padding-top:0">
+    <div class="container">
+      <div class="search-bar reveal">
+        <input type="text" id="hero-search" placeholder="Search for dishes, cuisines or restaurants..." aria-label="Search">
+        <select id="hero-category" aria-label="Category">
+          <option value="all">All Categories</option>
+        </select>
+        <button class="btn btn-primary" onclick="heroSearch()">Search</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Browse by</span>
+        <h2>Food Categories</h2>
+      </div>
+      <div class="categories reveal" id="home-categories"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Top picks</span>
+        <h2>Featured Restaurants</h2>
+        <p>Hand-picked restaurants loved by our customers</p>
+      </div>
+      <div class="grid grid-4" id="featured-restaurants"></div>
+    </div>
+  </section>
+
+  <section class="section" style="background:linear-gradient(180deg,var(--neutral-50),#fff)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Most loved</span>
+        <h2>Popular Dishes</h2>
+        <p>Top-rated dishes you can order right now</p>
+      </div>
+      <div class="grid grid-4" id="popular-dishes"></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Simple steps</span>
+        <h2>How It Works</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature reveal"><div class="ic">🔍</div><h3>1. Search</h3><p>Find restaurants and dishes by cuisine, name or location.</p></div>
+        <div class="feature reveal delay-1"><div class="ic">🛒</div><h3>2. Order</h3><p>Add your favourites to the cart and apply coupon codes.</p></div>
+        <div class="feature reveal delay-2"><div class="ic">💳</div><h3>3. Pay</h3><p>Secure checkout with card, UPI or cash on delivery.</p></div>
+        <div class="feature reveal delay-3"><div class="ic">🛵</div><h3>4. Track</h3><p>Watch your order live as it makes its way to you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="card reveal" style="background:linear-gradient(135deg,var(--primary-500),var(--primary-700));padding:48px;text-align:center;color:#fff;">
+        <h2 style="color:#fff">Hungry? Let's fix that!</h2>
+        <p style="color:rgba(255,255,255,0.9);margin:10px 0 24px">Get your favourite meals delivered hot and fresh to your door.</p>
+        <a href="menu.html" class="btn btn-lg" style="background:#fff;color:var(--primary-600)">Browse Menu Now →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function renderHomeCategories() {
+      const wrap = $('#home-categories');
+      if (!wrap) return;
+      wrap.innerHTML = CATEGORIES.map(c => `<a href="menu.html?cat=${c.id}" class="category-pill"><span class="cat-emoji">${c.emoji}</span><span class="cat-name">${c.name}</span></a>`).join('');
+    }
+    function renderFeaturedRestaurants() {
+      const wrap = $('#featured-restaurants');
+      if (!wrap) return;
+      const list = RESTAURANTS.filter(r => r.featured).slice(0, 4);
+      wrap.innerHTML = list.map(r => restaurantCardHTML(r)).join('');
+      initReveal();
+    }
+    function restaurantCardHTML(r) {
+      const priceSym = '₹'.repeat(r.priceLevel);
+      return `<a href="menu.html?restaurant=${r.id}" class="card rest-card reveal">
+        <div class="img-wrap"><img src="${r.img}" alt="${r.name}" loading="lazy"></div>
+        <div class="info">
+          <div class="top-row"><h3>${r.name}</h3><span class="rating-badge">${r.rating} ★</span></div>
+          <div class="cuisine">${r.cuisine} · ${priceSym}</div>
+          <div class="meta">
+            <span>⏱️ ${r.deliveryTime}</span>
+            <span>🛵 ${r.deliveryFee === 0 ? 'Free' : '₹' + r.deliveryFee}</span>
+          </div>
+        </div>
+      </a>`;
+    }
+    function renderPopularDishes() {
+      const wrap = $('#popular-dishes');
+      if (!wrap) return;
+      const sorted = [...FOOD_ITEMS].sort((a, b) => b.rating - a.rating).slice(0, 4);
+      wrap.innerHTML = sorted.map(f => `<a href="product.html?id=${f.id}" style="display:contents">${foodCardHTML(f)}</a>`).join('');
+      initCardActions();
+      initReveal();
+    }
+    function heroSearch() {
+      const q = $('#hero-search').value.trim();
+      const cat = $('#hero-category').value;
+      let url = 'menu.html?';
+      if (q) url += 'q=' + encodeURIComponent(q) + '&';
+      if (cat && cat !== 'all') url += 'cat=' + cat;
+      window.location.href = url;
+    }
+    document.addEventListener('DOMContentLoaded', () => {
+      renderHomeCategories();
+      renderFeaturedRestaurants();
+      renderPopularDishes();
+      const catSel = $('#hero-category');
+      if (catSel) catSel.innerHTML = '<option value="all">All Categories</option>' + CATEGORIES.filter(c => c.id !== 'all').map(c => `<option value="${c.id}">${c.emoji} ${c.name}</option>`).join('');
+      const hs = $('#hero-search');
+      if (hs) hs.addEventListener('keydown', e => { if (e.key === 'Enter') heroSearch(); });
+    });
+  </script>
+</body>
+</html>

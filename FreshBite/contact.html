@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us — FreshBite</title>
+  <meta name="description" content="Get in touch with the FreshBite team. Find our address, phone, email and FAQ.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
+</head>
+<body data-page="contact">
+  <div class="loader"><div class="spin"></div></div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand"><span class="brand-logo">🍴</span><span class="brand-name">Fresh<span>Bite</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="restaurants.html" data-page="restaurants">Restaurants</a>
+        <a href="menu.html" data-page="menu">Menu</a>
+        <a href="about.html" data-page="about">About</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="profile.html" class="icon-btn auth-guest desktop-only" title="Login">👤</a>
+        <a href="profile.html" class="icon-btn auth-user desktop-only" title="Profile"><span class="user-initials-display">U</span></a>
+        <a href="profile.html" class="icon-btn desktop-only" title="Wishlist">♥<span class="count wishlist-count" style="display:none">0</span></a>
+        <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="count cart-count" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest desktop-only">Login</a>
+        <button class="btn btn-sm btn-outline auth-user desktop-only" onclick="Auth.logout();toast('Logged out','success');setTimeout(()=>location.reload(),600)">Logout</button>
+        <button class="nav-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav">
+    <a href="index.html" data-page="home">🏠 Home</a>
+    <a href="restaurants.html" data-page="restaurants">🏪 Restaurants</a>
+    <a href="menu.html" data-page="menu">📋 Menu</a>
+    <a href="cart.html" data-page="cart">🛒 Cart</a>
+    <a href="profile.html" data-page="profile">👤 Profile</a>
+    <a href="about.html" data-page="about">ℹ️ About</a>
+    <a href="contact.html" data-page="contact">✉️ Contact</a>
+    <a href="login.html" class="btn btn-primary auth-guest">Login / Register</a>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Get In Touch</h1>
+      <p>We'd love to hear from you. Reach out with any questions, feedback or partnership ideas.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Contact</span></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="reveal">
+          <div class="contact-info-card">
+            <h3>Contact Information</h3>
+            <p>Fill out the form and our team will get back to you within 24 hours.</p>
+            <div class="item"><div class="ic">📍</div><div><div class="label">Address</div><div class="val">123 Food Street, MG Road, Bengaluru, KA 560001</div></div></div>
+            <div class="item"><div class="ic">📞</div><div><div class="label">Phone</div><div class="val">+91 98765 43210</div></div></div>
+            <div class="item"><div class="ic">✉️</div><div><div class="label">Email</div><div class="val">hello@freshbite.example</div></div></div>
+            <div class="item"><div class="ic">⏰</div><div><div class="label">Working Hours</div><div class="val">Mon - Sun · 8:00 AM - 11:00 PM</div></div></div>
+            <div class="social-links">
+              <a href="#" aria-label="Facebook">📘</a>
+              <a href="#" aria-label="Instagram">📷</a>
+              <a href="#" aria-label="Twitter">🐦</a>
+              <a href="#" aria-label="LinkedIn">💼</a>
+            </div>
+            <div class="map-placeholder"><div class="pin">📍</div></div>
+          </div>
+        </div>
+
+        <div class="reveal delay-1">
+          <div class="form-card" style="max-width:none">
+            <h2 style="text-align:left">Send us a message</h2>
+            <p class="sub" style="text-align:left">All fields marked with <span class="req">*</span> are required.</p>
+            <form id="contact-form" onsubmit="return false">
+              <div class="form-row">
+                <div class="form-group">
+                  <label>First Name <span class="req">*</span></label>
+                  <input type="text" id="ct-fname" class="form-control" placeholder="John">
+                  <div class="form-error">Enter your first name.</div>
+                </div>
+                <div class="form-group">
+                  <label>Last Name <span class="req">*</span></label>
+                  <input type="text" id="ct-lname" class="form-control" placeholder="Doe">
+                  <div class="form-error">Enter your last name.</div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Email <span class="req">*</span></label>
+                <input type="email" id="ct-email" class="form-control" placeholder="you@example.com">
+                <div class="form-error">Enter a valid email.</div>
+              </div>
+              <div class="form-group">
+                <label>Phone</label>
+                <input type="tel" id="ct-phone" class="form-control" placeholder="10-digit mobile (optional)" maxlength="10">
+                <div class="form-error">Enter a valid phone.</div>
+              </div>
+              <div class="form-group">
+                <label>Subject <span class="req">*</span></label>
+                <select id="ct-subject" class="form-control">
+                  <option value="">Select a subject</option>
+                  <option>General Inquiry</option>
+                  <option>Order Support</option>
+                  <option>Restaurant Partnership</option>
+                  <option>Feedback</option>
+                  <option>Other</option>
+                </select>
+                <div class="form-error">Please select a subject.</div>
+              </div>
+              <div class="form-group">
+                <label>Message <span class="req">*</span></label>
+                <textarea id="ct-message" class="form-control" placeholder="Tell us how we can help..." style="min-height:140px"></textarea>
+                <div class="form-error">Please enter your message.</div>
+              </div>
+              <button class="btn btn-primary btn-block btn-lg" id="ct-submit" onclick="submitContact()">Send Message ✉️</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:linear-gradient(180deg,var(--neutral-50),#fff)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Need quick answers?</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div style="max-width:760px;margin:0 auto">
+        <div class="faq-item reveal"><div class="faq-q">How long does delivery take?<span class="arrow">▼</span></div><div class="faq-a"><p>Most orders are delivered within 25-35 minutes depending on your location and the restaurant's preparation time. You can track your order live once it is confirmed.</p></div></div>
+        <div class="faq-item reveal"><div class="faq-q">What payment methods are accepted?<span class="arrow">▼</span></div><div class="faq-a"><p>We accept credit and debit cards, UPI (Google Pay, PhonePe, Paytm) and Cash on Delivery. All online payments are secure and encrypted.</p></div></div>
+        <div class="faq-item reveal"><div class="faq-q">Can I cancel or modify my order?<span class="arrow">▼</span></div><div class="faq-a"><p>You can cancel an order before it is confirmed by the restaurant. Once preparation begins, cancellation is not possible. Contact support for urgent modifications.</p></div></div>
+        <div class="faq-item reveal"><div class="faq-q">Do you offer coupons and discounts?<span class="arrow">▼</span></div><div class="faq-a"><p>Yes! We regularly offer coupons like FRESH10, FRESH20, FLAT50 and WELCOME. Apply them in the cart page before checkout to save on your order.</p></div></div>
+        <div class="faq-item reveal"><div class="faq-q">Is there a minimum order value?<span class="arrow">▼</span></div><div class="faq-a"><p>There is no strict minimum, but free delivery is available on orders above ₹500. Some coupons have a minimum order requirement.</p></div></div>
+        <div class="faq-item reveal"><div class="faq-q">How do I become a partner restaurant?<span class="arrow">▼</span></div><div class="faq-a"><p>We'd love to partner with you! Fill out the contact form above with "Restaurant Partnership" as the subject and our team will reach out within 24 hours.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function submitContact() {
+      $$('#contact-form .form-control').forEach(clearError);
+      let ok = true;
+      const fname = $('#ct-fname'), lname = $('#ct-lname'), email = $('#ct-email'),
+            phone = $('#ct-phone'), subject = $('#ct-subject'), message = $('#ct-message');
+      if (!fname.value.trim()) { setError(fname, 'Enter your first name.'); ok = false; }
+      if (!lname.value.trim()) { setError(lname, 'Enter your last name.'); ok = false; }
+      if (!validateEmail(email.value.trim())) { setError(email, 'Enter a valid email.'); ok = false; }
+      if (phone.value.trim() && !validatePhone(phone.value)) { setError(phone, 'Enter a valid phone.'); ok = false; }
+      if (!subject.value) { setError(subject, 'Please select a subject.'); ok = false; }
+      if (!message.value.trim() || message.value.trim().length < 10) { setError(message, 'Please enter your message.'); ok = false; }
+      if (!ok) { toast('Please fix the errors in the form.', 'error'); return; }
+      const btn = $('#ct-submit');
+      btn.disabled = true; btn.innerHTML = 'Sending...';
+      setTimeout(() => {
+        btn.disabled = false; btn.innerHTML = 'Send Message ✉️';
+        document.getElementById('contact-form').reset();
+        toast('Message sent! We will get back to you soon.', 'success', 3500);
+      }, 1500);
+    }
+    function initFaq() {
+      $$('.faq-q').forEach(q => q.addEventListener('click', () => {
+        const item = q.parentElement;
+        const isOpen = item.classList.contains('open');
+        $$('.faq-item').forEach(i => i.classList.remove('open'));
+        if (!isOpen) item.classList.add('open');
+      }));
+    }
+    document.addEventListener('DOMContentLoaded', initFaq);
+  </script>
+</body>
+</html>

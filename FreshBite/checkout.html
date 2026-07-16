@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout — FreshBite</title>
+  <meta name="description" content="Complete your order with delivery details, slot selection and secure payment on FreshBite.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
+</head>
+<body data-page="cart">
+  <div class="loader"><div class="spin"></div></div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand"><span class="brand-logo">🍴</span><span class="brand-name">Fresh<span>Bite</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="restaurants.html" data-page="restaurants">Restaurants</a>
+        <a href="menu.html" data-page="menu">Menu</a>
+        <a href="about.html" data-page="about">About</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="profile.html" class="icon-btn auth-guest desktop-only" title="Login">👤</a>
+        <a href="profile.html" class="icon-btn auth-user desktop-only" title="Profile"><span class="user-initials-display">U</span></a>
+        <a href="profile.html" class="icon-btn desktop-only" title="Wishlist">♥<span class="count wishlist-count" style="display:none">0</span></a>
+        <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="count cart-count" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest desktop-only">Login</a>
+        <button class="btn btn-sm btn-outline auth-user desktop-only" onclick="Auth.logout();toast('Logged out','success');setTimeout(()=>location.reload(),600)">Logout</button>
+        <button class="nav-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav">
+    <a href="index.html" data-page="home">🏠 Home</a>
+    <a href="restaurants.html" data-page="restaurants">🏪 Restaurants</a>
+    <a href="menu.html" data-page="menu">📋 Menu</a>
+    <a href="cart.html" data-page="cart">🛒 Cart</a>
+    <a href="profile.html" data-page="profile">👤 Profile</a>
+    <a href="about.html" data-page="about">ℹ️ About</a>
+    <a href="contact.html" data-page="contact">✉️ Contact</a>
+    <a href="login.html" class="btn btn-primary auth-guest">Login / Register</a>
+  </nav>
+
+  <section class="page-hero">
+    <div class="container">
+      <h1>Checkout</h1>
+      <p>Enter your delivery details and complete your order securely.</p>
+      <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <a href="cart.html">Cart</a> <span>/</span> <span>Checkout</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="checkout-section">
+    <div class="container">
+      <div class="checkout-layout">
+        <form id="checkout-form" onsubmit="return false">
+          <div class="checkout-section">
+            <h3><span class="num">1</span> Delivery Details</h3>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name <span class="req">*</span></label>
+                <input type="text" id="co-name" class="form-control" placeholder="John Doe">
+                <div class="form-error">Please enter your name.</div>
+              </div>
+              <div class="form-group">
+                <label>Phone Number <span class="req">*</span></label>
+                <input type="tel" id="co-phone" class="form-control" placeholder="10-digit mobile" maxlength="10">
+                <div class="form-error">Please enter a valid phone.</div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Delivery Address <span class="req">*</span></label>
+              <textarea id="co-address" class="form-control" placeholder="House no, street, area, landmark"></textarea>
+              <div class="form-error">Please enter your address.</div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>City <span class="req">*</span></label>
+                <input type="text" id="co-city" class="form-control" placeholder="City">
+                <div class="form-error">Please enter your city.</div>
+              </div>
+              <div class="form-group">
+                <label>Pincode <span class="req">*</span></label>
+                <input type="text" id="co-pincode" class="form-control" placeholder="6-digit pincode" maxlength="6">
+                <div class="form-error">Please enter a valid pincode.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="checkout-section">
+            <h3><span class="num">2</span> Delivery Time</h3>
+            <p class="muted" style="margin-bottom:14px">Choose your preferred delivery slot</p>
+            <div class="delivery-slots" id="delivery-slots"></div>
+          </div>
+
+          <div class="checkout-section">
+            <h3><span class="num">3</span> Payment Method</h3>
+            <div class="payment-method selected" data-method="card" data-detail="detail-card">
+              <input type="radio" name="payment" value="card" checked>
+              <span class="ic">💳</span>
+              <div><div class="label">Credit / Debit Card</div><div class="desc">Pay securely with your card</div></div>
+            </div>
+            <div class="payment-detail" id="detail-card">
+              <div class="form-row" style="margin-top:10px">
+                <div class="form-group" style="grid-column:1/-1">
+                  <label>Card Number</label>
+                  <input type="text" class="form-control" placeholder="4242 4242 4242 4242" maxlength="19">
+                </div>
+                <div class="form-group">
+                  <label>Expiry</label>
+                  <input type="text" class="form-control" placeholder="MM/YY" maxlength="5">
+                </div>
+                <div class="form-group">
+                  <label>CVV</label>
+                  <input type="text" class="form-control" placeholder="123" maxlength="3">
+                </div>
+              </div>
+              <p class="form-hint">🔒 This is a simulated payment. No real transaction will occur.</p>
+            </div>
+            <div class="payment-method" data-method="upi" data-detail="detail-upi">
+              <input type="radio" name="payment" value="upi">
+              <span class="ic">📱</span>
+              <div><div class="label">UPI</div><div class="desc">Google Pay, PhonePe, Paytm</div></div>
+            </div>
+            <div class="payment-detail hidden" id="detail-upi">
+              <div class="form-group" style="margin-top:10px">
+                <label>UPI ID</label>
+                <input type="text" class="form-control" placeholder="yourname@upi">
+              </div>
+            </div>
+            <div class="payment-method" data-method="cod" data-detail="detail-cod">
+              <input type="radio" name="payment" value="cod">
+              <span class="ic">💵</span>
+              <div><div class="label">Cash on Delivery</div><div class="desc">Pay when your order arrives</div></div>
+            </div>
+            <div class="payment-detail hidden" id="detail-cod">
+              <p class="muted" style="margin-top:10px">Keep exact change ready for a smooth delivery experience.</p>
+            </div>
+          </div>
+        </form>
+
+        <div>
+          <div class="summary-card">
+            <h3>Order Summary</h3>
+            <div id="checkout-items"></div>
+            <div id="checkout-totals" style="margin-top:14px"></div>
+            <button class="btn btn-primary btn-block btn-lg" id="place-order-btn" onclick="placeOrder()" style="margin-top:16px">Place Order</button>
+            <p class="form-hint" style="text-align:center;margin-top:10px">By placing the order you agree to our terms.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section hidden" id="tracking-section">
+    <div class="container">
+      <div class="page-hero" style="padding:32px 0;margin-bottom:24px">
+        <h1>Order Tracking</h1>
+        <p>Follow your order live as it travels to you.</p>
+      </div>
+      <div id="tracking-wrap" class="tracking-wrap"></div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function showTracking() {
+      const orderId = new URLSearchParams(window.location.search).get('track');
+      if (orderId) {
+        $('#checkout-section').classList.add('hidden');
+        $('#tracking-section').classList.remove('hidden');
+        renderTracking();
+      } else {
+        const user = Auth.current();
+        if (user) {
+          if (user.name && $('#co-name')) $('#co-name').value = user.name;
+          if (user.phone && $('#co-phone')) $('#co-phone').value = user.phone;
+          if (user.address && $('#co-address')) $('#co-address').value = user.address;
+        }
+      }
+    }
+    document.addEventListener('DOMContentLoaded', showTracking);
+  </script>
+</body>
+</html>

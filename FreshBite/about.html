@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — FreshBite</title>
+  <meta name="description" content="Learn about FreshBite, our mission, values and the team behind your favourite food delivery app.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍴</text></svg>">
+</head>
+<body data-page="about">
+  <div class="loader"><div class="spin"></div></div>
+
+  <header class="site-header">
+    <div class="container navbar">
+      <a href="index.html" class="brand"><span class="brand-logo">🍴</span><span class="brand-name">Fresh<span>Bite</span></span></a>
+      <nav class="nav-links">
+        <a href="index.html" data-page="home">Home</a>
+        <a href="restaurants.html" data-page="restaurants">Restaurants</a>
+        <a href="menu.html" data-page="menu">Menu</a>
+        <a href="about.html" data-page="about">About</a>
+        <a href="contact.html" data-page="contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="profile.html" class="icon-btn auth-guest desktop-only" title="Login">👤</a>
+        <a href="profile.html" class="icon-btn auth-user desktop-only" title="Profile"><span class="user-initials-display">U</span></a>
+        <a href="profile.html" class="icon-btn desktop-only" title="Wishlist">♥<span class="count wishlist-count" style="display:none">0</span></a>
+        <a href="cart.html" class="icon-btn" title="Cart">🛒<span class="count cart-count" style="display:none">0</span></a>
+        <a href="login.html" class="btn btn-primary btn-sm auth-guest desktop-only">Login</a>
+        <button class="btn btn-sm btn-outline auth-user desktop-only" onclick="Auth.logout();toast('Logged out','success');setTimeout(()=>location.reload(),600)">Logout</button>
+        <button class="nav-toggle" aria-label="Menu"><span></span></button>
+      </div>
+    </div>
+  </header>
+  <nav class="mobile-nav">
+    <a href="index.html" data-page="home">🏠 Home</a>
+    <a href="restaurants.html" data-page="restaurants">🏪 Restaurants</a>
+    <a href="menu.html" data-page="menu">📋 Menu</a>
+    <a href="cart.html" data-page="cart">🛒 Cart</a>
+    <a href="profile.html" data-page="profile">👤 Profile</a>
+    <a href="about.html" data-page="about">ℹ️ About</a>
+    <a href="contact.html" data-page="contact">✉️ Contact</a>
+    <a href="login.html" class="btn btn-primary auth-guest">Login / Register</a>
+  </nav>
+
+  <section class="about-hero">
+    <div class="container reveal">
+      <span style="color:var(--primary-600);font-weight:600;text-transform:uppercase;letter-spacing:2px;font-size:0.8rem">Our Story</span>
+      <h1 style="margin:8px 0">Bringing good food to everyone</h1>
+      <p style="max-width:600px;margin:0 auto">FreshBite started with a simple idea — make great food accessible to everyone, anytime, anywhere. Today we connect thousands of hungry customers with the best restaurants in their city.</p>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="grid grid-2" style="align-items:center">
+        <div class="reveal">
+          <h2>Who We Are</h2>
+          <p style="margin:14px 0">FreshBite is a student-built online food ordering platform created for the Web Development Internship. It demonstrates a complete, production-ready front-end experience using only HTML5, CSS3 and vanilla JavaScript — no frameworks, no backend, no database.</p>
+          <p style="margin:14px 0">Every feature works end-to-end: browsing restaurants, filtering dishes, managing a cart, applying coupons, simulating checkout and payment, tracking orders live, and managing user accounts — all persisted in the browser with localStorage.</p>
+          <a href="menu.html" class="btn btn-primary">Explore the Menu →</a>
+        </div>
+        <div class="reveal delay-1">
+          <div class="card" style="aspect-ratio:4/3;overflow:hidden;border-radius:var(--radius-xl)">
+            <img src="https://images.pexels.com/photos/3184192/pexels-photo-3184192.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Team collaboration" style="width:100%;height:100%;object-fit:cover">
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:linear-gradient(180deg,var(--neutral-50),#fff)">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why choose us</span>
+        <h2>What Makes Us Different</h2>
+      </div>
+      <div class="feature-grid">
+        <div class="feature reveal"><div class="ic">⚡</div><h3>Fast Delivery</h3><p>Most orders arrive in under 30 minutes, hot and fresh at your door.</p></div>
+        <div class="feature reveal delay-1"><div class="ic">💯</div><h3>Best Prices</h3><p>Competitive pricing with regular coupons and exclusive deals.</p></div>
+        <div class="feature reveal delay-2"><div class="ic">🍽️</div><h3>Wide Variety</h3><p>From pizza to biryani, desserts to beverages — all in one place.</p></div>
+        <div class="feature reveal delay-3"><div class="ic">🔒</div><h3>Secure Checkout</h3><p>Multiple payment options with a safe and simple checkout flow.</p></div>
+        <div class="feature reveal"><div class="ic">📍</div><h3>Live Tracking</h3><p>Follow your order in real time from kitchen to doorstep.</p></div>
+        <div class="feature reveal delay-1"><div class="ic">⭐</div><h3>Top Rated</h3><p>Partnered with the highest-rated restaurants in your area.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">By the numbers</span>
+        <h2>Our Impact</h2>
+      </div>
+      <div class="stat-grid reveal">
+        <div class="stat-box"><div class="num">10K+</div><div class="label">Happy Customers</div></div>
+        <div class="stat-box"><div class="num">12+</div><div class="label">Partner Restaurants</div></div>
+        <div class="stat-box"><div class="num">24+</div><div class="label">Dishes Available</div></div>
+        <div class="stat-box"><div class="num">4.8★</div><div class="label">Average Rating</div></div>
+        <div class="stat-box"><div class="num">25min</div><div class="label">Avg. Delivery</div></div>
+        <div class="stat-box"><div class="num">99%</div><div class="label">On-time Delivery</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="background:linear-gradient(180deg,#fff,var(--neutral-50))">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Meet the team</span>
+        <h2>Our Team</h2>
+        <p>The people who built FreshBite from scratch</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal"><div class="photo">👩‍💻</div><h4>Aarohi Verma</h4><div class="role">Frontend Developer</div></div>
+        <div class="team-card reveal delay-1"><div class="photo">👨‍🎨</div><h4>Kabir Anand</h4><div class="role">UI/UX Designer</div></div>
+        <div class="team-card reveal delay-2"><div class="photo">👨‍💻</div><h4>Rishi Khanna</h4><div class="role">JavaScript Engineer</div></div>
+        <div class="team-card reveal delay-3"><div class="photo">👩‍🎨</div><h4>Tara Nair</h4><div class="role">Product Designer</div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-sm">
+    <div class="container">
+      <div class="card reveal" style="background:linear-gradient(135deg,var(--secondary-500),var(--secondary-700));padding:48px;text-align:center;color:#fff">
+        <h2 style="color:#fff">Ready to order?</h2>
+        <p style="color:rgba(255,255,255,0.9);margin:10px 0 24px">Join thousands of food lovers who trust FreshBite for their daily meals.</p>
+        <a href="menu.html" class="btn btn-lg" style="background:#fff;color:var(--secondary-600)">Get Started →</a>
+      </div>
+    </div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="js/script.js"></script>
+  <script src="js/cart.js"></script>
+</body>
+</html>
